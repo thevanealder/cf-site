@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Curious, aren't we?</title>
+  <style>
+    :root { --bg: #f6f3ee; --text: #26282b; --accent: #8a5a44; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #17191c; --text: #e4e1da; --accent: #c99a7e; }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+        var(--bg);
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    p { margin: 0; font-size: clamp(1.5rem, 5vw, 2.25rem); font-style: italic; letter-spacing: .01em; }
+    p::after { content: ""; display: block; width: 3.5rem; height: 1px; background: var(--accent); opacity: .6; margin: 1.75rem auto 0; }
+  </style>
+</head>
+<body>
+  <p>Curious, aren't we? :P</p>
+</body>
+</html>

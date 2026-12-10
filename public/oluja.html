@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oluja riječi / A Storm Of Words — Croatian lyrics with English translation</title>
+  <meta name="description" content="Oluja riječi (A Storm Of Words): Croatian lyrics side by side with an English translation, plus notes on the language.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #fbf9f6;
+      --text: #26282b;
+      --muted: #7b7a76;
+      --accent: #8a5a44;
+      --rule: #e2dcd2;
+      --note-bg: #efeae1;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17191c;
+        --surface: #1c1f23;
+        --text: #e4e1da;
+        --muted: #8e8c86;
+        --accent: #c99a7e;
+        --rule: #2d3035;
+        --note-bg: #1f2227;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+        var(--bg);
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+    }
+
+    /* Header */
+    header { text-align: center; margin-bottom: 4.5rem; }
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: .72rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 1.25rem;
+    }
+    h1 {
+      font-weight: 400;
+      font-size: clamp(2.8rem, 9vw, 4.75rem);
+      letter-spacing: .02em;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .subtitle {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .ornament {
+      width: 3.5rem;
+      height: 1px;
+      background: var(--accent);
+      margin: 2.25rem auto 0;
+      opacity: .6;
+    }
+
+    /* Lyrics */
+    .columns-head, .stanza {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(2rem, 6vw, 5rem);
+    }
+    .columns-head {
+      font-family: var(--sans);
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: .9rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2.5rem;
+    }
+    .stanza { margin-bottom: 2.75rem; }
+    .stanza p { margin: 0; }
+    .stanza .line { display: block; }
+    .stanza .orig { color: var(--text); }
+    .stanza .trans { color: var(--muted); font-style: italic; }
+    @media (prefers-color-scheme: dark) { .stanza .trans { color: #aaa7a0; } }
+
+    .label {
+      display: none;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: .66rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .35rem;
+    }
+
+    /* Notes */
+    .notes {
+      margin-top: 4.5rem;
+      background: var(--note-bg);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 2.25rem clamp(1.5rem, 5vw, 3rem);
+    }
+    .notes h2 {
+      font-family: var(--sans);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 1.25rem;
+    }
+    .notes ul { margin: 0; padding: 0; list-style: none; }
+    .notes li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+    .notes li + li { margin-top: 1rem; }
+    .notes li::before {
+      content: "";
+      position: absolute;
+      left: .1rem;
+      top: .85em;
+      width: .4rem;
+      height: 1px;
+      background: var(--accent);
+    }
+    .notes em { color: var(--accent); font-style: italic; }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: .75rem;
+      letter-spacing: .12em;
+    }
+
+    /* Mobile: stack original above translation within each stanza */
+    @media (max-width: 720px) {
+      body { font-size: 1.06rem; }
+      main { padding: 3rem 1.25rem 3rem; }
+      header { margin-bottom: 3rem; }
+      .columns-head { display: none; }
+      .stanza {
+        grid-template-columns: 1fr;
+        row-gap: 1.4rem;
+        padding-bottom: 2.25rem;
+        margin-bottom: 2.25rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .stanza:last-of-type { border-bottom: 0; }
+      .label { display: block; }
+      .notes { margin-top: 2.5rem; border-radius: 12px; padding: 1.75rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Croatian · English</p>
+      <h1>Oluja riječi</h1>
+      <p class="subtitle">A Storm Of Words</p>
+      <div class="ornament"></div>
+    </header>
+
+    <div class="columns-head" aria-hidden="true">
+      <div>Original</div>
+      <div>Translation</div>
+    </div>
+
+    <section aria-label="Lyrics">
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Govorit ću ti riječi koje ne znače ništa</span>
+          <span class="line">suhe, ispijene, u sitne komade razbijene riječi</span>
+          <span class="line">riječi falše, kao proroci falši</span>
+          <span class="line">kao utjeha falša od falšeg prijatelja</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">I will tell you words that have no meaning</span>
+          <span class="line">Words dry, worn out and words shattered to pieces</span>
+          <span class="line">False words, just like false prophets</span>
+          <span class="line">Like a false comfort from a false friend</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Dobro pazi što ti nudim</span>
+          <span class="line">riječi su falše kao ljudi</span>
+          <span class="line">dao sam im previše značaja</span>
+          <span class="line">a nisu mi značile ništa</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">Be very careful about what I'm offering</span>
+          <span class="line">Words are false like people</span>
+          <span class="line">I gave them too much importance</span>
+          <span class="line">But they were of no importance to me</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Nisu mi značile kao što znači smrt</span>
+          <span class="line">i kao što znače materine ruke i blizina</span>
+          <span class="line">miris srpanjske večeri pred kućom</span>
+          <span class="line">plavi Kolumbo se diže u nebesa</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">Not important like death</span>
+          <span class="line">Or like mother's hands and her nearness</span>
+          <span class="line">The smell of a July night in front of the house</span>
+          <span class="line">Blue Columbus that rises up to the sky</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Ravno iz kuta u kojem svira ova pjesma</span>
+          <span class="line">kuta u kojem sjedim na ramenima, na ramenima divova</span>
+          <span class="line">koji me štite, koji me štite</span>
+          <span class="line">koji me štite</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">Straight from the corner in which this song is playing</span>
+          <span class="line">The corner in which I'm sitting on the shoulders of giants, on the shoulders of giants</span>
+          <span class="line">Who protect me, who protect me,</span>
+          <span class="line">Who protect me</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig">          <span class="line">Pogledaj oluju kako pada</span>
+          <span class="line">i neprimjetno se potkrada</span>
+          <span class="line">ona nosi mi okus i miris daljine</span>
+          <span class="line">nosi mi bol, nosi mi studen</span>
+        </p>
+        <p class="trans">          <span class="line">Look at the storm as it falls down</span>
+          <span class="line">And sneaks upon us</span>
+          <span class="line">It carries the smell and the taste of distance to me</span>
+          <span class="line">It brings the pain and the cold to me</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Tamo bih želio da budem</span>
+          <span class="line">da vratim se ravno u njene dubine</span>
+          <span class="line">moja je duša negdje daleko</span>
+          <span class="line">moja je duša negdje daleko</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">That's where I want to be</span>
+          <span class="line">Straight into its depths</span>
+          <span class="line">My soul is somewhere far away</span>
+          <span class="line">My soul is somewhere far away</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Koliko znače riječi kurve</span>
+          <span class="line">riječi koje znaju točno kada da se daju</span>
+          <span class="line">riječi od emeralda i rubina</span>
+          <span class="line">iz najdubljih dubina</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">What is the worth of the words of a whore</span>
+          <span class="line">Words that know exactly when to give themselves to you</span>
+          <span class="line">Words made of emeralds and rubies</span>
+          <span class="line">From the deepest of depths</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Riječi su lažno obećanje</span>
+          <span class="line">i nada je lažna, i lažno je znanje</span>
+          <span class="line">riječi boraju se, stare, sklanjaju</span>
+          <span class="line">u sjećanje poranjaju</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">Words are a false promise</span>
+          <span class="line">And hope is false, and knowledge is false</span>
+          <span class="line">Words grow wrinkled and old and disappear</span>
+          <span class="line">They drown in memory</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Na starici crni se crnina</span>
+          <span class="line">na carici sjaji se zlatnina</span>
+          <span class="line">ali, sve će jednog dana biti hrđa i ruina</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">On the old woman, dark mourning gathers</span>
+          <span class="line">On the empress, golden splendor shines</span>
+          <span class="line">But everything will one day become rust and ruins</span>
+        </p>
+      </div>
+
+      <div class="stanza">
+        <p class="orig"><span class="label">Original</span>
+          <span class="line">Ispod sedam mora, sedam gora</span>
+          <span class="line">spava 117 milijardi duša</span>
+          <span class="line">ostale su samo riječi</span>
+          <span class="line">i onaj koji sluša</span>
+          <span class="line">Da se oslobodi i da ponovno se rodi</span>
+        </p>
+        <p class="trans"><span class="label">Translation</span>
+          <span class="line">Beneath the seven seas and the seven mountains</span>
+          <span class="line">117 billion souls sleep</span>
+          <span class="line">Words are the only thing that remains</span>
+          <span class="line">And he who listens</span>
+          <span class="line">To become free and reborn</span>
+        </p>
+      </div>
+    </section>
+
+    <aside class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes on the language</h2>
+      <ul>
+        <li>He uses <em>falš</em>/<em>falša</em>, which doesn't exist in either Croatian or Serbian standard. It's borrowed from German and it's local slang. In Serbian, it's only used in musical jargon, for notes that are off key (especially in singing).</li>
+        <li>"Na starici crni se crnina / na carici sjaji se zlatnina" was a challenge to translate. If you can understand the original, it's much better than my translation.</li>
+        <li>"Srpanj" is such a lovely word for July. I love the names of the months in Croatian, I wish we used the same names in Serbian. Ours are boring: januar, februar, mart…</li>
+        <li>You will recognize the word <em>kurva</em> :)</li>
+      </ul>
+    </aside>
+
+    <footer>Oluja riječi / A Storm Of Words</footer>
+  </main>
+</body>
+</html>
