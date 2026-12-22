@@ -15,6 +15,7 @@ A small static website, hosted on Cloudflare Pages from this Git repository. The
 ```
 public/
   index.html   /        Landing page: a single playful line, "Curious, aren't we? :P"
+  linea.html   /linea   Interactive line animation about "Megan's Present": a character who keeps switching it back to "NO" (SVG, GSAP from cdnjs)
   oluja.html   /oluja   Croatian song lyrics beside an English translation, with language notes
 AGENTS.md               This file
 CLAUDE.md               Imports this file for Claude Code

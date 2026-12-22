@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One line, one switch</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --blue: #0055a5; --ink: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--blue); }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+  .line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hand-lettered {
+    fill: var(--ink);
+    font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", "Chalkboard SE", cursive;
+    font-weight: 700;
+    user-select: none;
+  }
+  #switch-button { cursor: default; outline: none; -webkit-tap-highlight-color: transparent; }
+  #switch-button[aria-disabled="false"] { cursor: pointer; }
+  #focus-ring { opacity: 0; stroke-width: 3; stroke-dasharray: 8 10; }
+  #switch-button:focus-visible #focus-ring { opacity: .85; }
+
+  #error { position: fixed; inset: auto 1rem 1rem; color: var(--ink); text-align: center; font-family: sans-serif; }
+</style>
+</head>
+<body>
+
+<svg id="scene" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" aria-label="A little line character and a mysterious switch">
+
+  <!-- Horizon line. Redrawn every frame so it flows into the feet and dips under them. -->
+  <path id="ground-left" class="line"/>
+  <path id="ground-right" class="line"/>
+
+  <!-- Character. Local origin is on the ground between the feet; he faces right. -->
+  <g id="character">
+    <g id="legs">
+      <path id="leg-back" class="line"/>
+      <path id="leg-front" class="line"/>
+    </g>
+
+    <g id="body">
+      <g id="upperArmL">
+        <path class="line" d="M0 0 H54"/>
+        <g id="forearmL">
+          <path class="line" d="M0 0 H52 M52 0 l10 -7 M52 0 l13 1 M52 0 l8 9"/>
+        </g>
+      </g>
+
+      <path class="line" d="M-18 -75 C-34 -103 -32 -135 -14 -152"/>
+      <path class="line" d="M16 -152 C31 -132 31 -100 18 -75"/>
+
+      <g id="head">
+        <!-- dome, curly tuft, forehead, round nose, chin -->
+        <path class="line" d="M-14 -152 C-44 -163 -50 -214 -20 -231
+                              C-12 -236 -4 -238 0 -240 C-12 -256 8 -268 14 -255 C18 -245 8 -240 4 -238
+                              C22 -237 34 -224 34 -206
+                              C54 -215 64 -185 40 -186 Q33 -187 33 -178
+                              C38 -160 28 -150 16 -152"/>
+        <g id="hair">
+          <path class="line" d="M-18 -231 C-46 -238 -62 -216 -50 -204 C-39 -193 -66 -186 -59 -173
+                                C-52 -161 -73 -155 -64 -143 C-58 -135 -48 -141 -53 -147"/>
+          <path class="line" d="M-30 -220 C-46 -208 -26 -198 -39 -187 C-52 -176 -28 -169 -40 -158 C-46 -151 -40 -145 -35 -149"/>
+        </g>
+        <circle id="eye" cx="20" cy="-200" r="3.5" fill="#fff"/>
+        <g id="brow"><path class="line" d="M9 -215 Q20 -219 31 -214"/></g>
+        <g id="mouth"><path id="mouth-path" class="line"/></g>
+      </g>
+
+      <g id="upperArmR">
+        <path class="line" d="M0 0 H54"/>
+        <g id="forearmR">
+          <path class="line" d="M0 0 H52 M52 0 l10 -7 M52 0 l13 1 M52 0 l8 9"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Grumble burst -->
+  <g id="burst" opacity="0" aria-hidden="true">
+    <path class="line" d="M-58 10 q-12 -10 -2 -20 t-4 -22"/>
+    <path class="line" d="M58 10 l14 -12 l-4 -8 l16 -12"/>
+    <path class="line" d="M-26 -44 l-8 -18 M26 -44 l8 -18"/>
+    <text class="hand-lettered" x="0" y="-8" text-anchor="middle" font-size="36">!#?@</text>
+  </g>
+
+  <!-- Switch -->
+  <g id="switch" aria-hidden="true">
+    <path class="line" d="M680 400 V356 Q680 344 692 344 H832 Q844 344 844 356 V400"/>
+    <g id="lever">
+      <path class="line" d="M762 344 V302"/>
+      <circle class="line" cx="762" cy="292" r="10"/>
+    </g>
+    <text class="hand-lettered" x="762" y="380" text-anchor="middle" font-size="21" textLength="144" lengthAdjust="spacingAndGlyphs">Megan's Present</text>
+    <text id="label-no" class="hand-lettered" x="717" y="434" text-anchor="middle" font-size="24" opacity="0">NO</text>
+    <text id="label-open" class="hand-lettered" x="807" y="434" text-anchor="middle" font-size="24" opacity="0">Open</text>
+    <path id="marker" class="line" d="M707 446 h20" opacity="0"/>
+  </g>
+
+  <!-- Prompt -->
+  <g id="prompt" opacity="0" aria-hidden="true">
+    <g transform="translate(24 -34)">
+      <text class="hand-lettered" x="790" y="196" text-anchor="middle" font-size="34" transform="rotate(-4 790 196)">click here</text>
+      <path id="arrow-shaft" class="line" d="M806 212 C824 262 786 294 737 298"/>
+      <path id="arrow-head" class="line" d="M754 283 L735 298 L755 311"/>
+    </g>
+  </g>
+
+  <!-- Hit area, on top of everything -->
+  <g id="switch-button" role="button" tabindex="0" aria-label="Flip the switch" aria-disabled="true">
+    <rect x="670" y="268" width="184" height="184" rx="18" fill="transparent"/>
+    <rect id="focus-ring" class="line" x="670" y="268" width="184" height="184" rx="18"/>
+  </g>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  if (!window.gsap) {
+    const note = document.createElement("p");
+    note.id = "error";
+    note.textContent = "The animation library could not load. Check your connection and reload.";
+    document.body.append(note);
+    return;
+  }
+
+  const $ = id => document.getElementById(id);
+  const svg = $("scene");
+  const button = $("switch-button");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = reduced ? 0 : 1;   // scales shakes, ripples and bounces
+
+  const GROUND = 400, HIP = -75;
+  const REST_X = 575, REACH_X = 654;
+  const UPPER = 54, FORE = 52;
+
+  // Hand targets in body coordinates.
+  const HAND_R = { hrx: 44, hry: -76, bendR: 1 };
+  const HAND_L = { hlx: -44, hly: -76, bendL: 1 };
+
+  // The whole pose. Timelines tween these numbers and render() draws them.
+  const P = {
+    x: REST_X, walk: 0, dir: 1, lean: 0, breathe: 0, shake: 0,
+    head: 0, brow: 0, mouth: 0,
+    ...HAND_R, ...HAND_L,
+    grab: 0,            // 1 = right hand holds the lever knob
+    stomp: 0,           // front foot lift
+    dip: 4, ripple: 0, phase: 0,
+    lever: 0            // 0 = position A, 1 = position B
+  };
+
+  /* ---------- Rendering ---------- */
+
+  const rad = d => d * Math.PI / 180;
+  const deg = r => r * 180 / Math.PI;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const set = (id, attr, value) => $(id).setAttribute(attr, value);
+
+  function groundY(x) {
+    const d = Math.abs(x - P.x);
+    const flat = clamp((680 - x) / 30, 0, 1);   // the switch never moves
+    const dip = P.dip * Math.exp(-((d / 60) ** 2));
+    const ripple = P.ripple * Math.sin((d - P.phase) / 14) * Math.exp(-d / 130);
+    return GROUND + (dip + ripple) * flat;
+  }
+
+  function trace(from, to) {
+    const pts = [];
+    for (let x = from; x < to; x += 8) pts.push(`${x.toFixed(1)} ${groundY(x).toFixed(1)}`);
+    pts.push(`${to.toFixed(1)} ${groundY(to).toFixed(1)}`);
+    return pts;
+  }
+
+  // Two-bone solve: point the upper arm and bend the forearm so the hand lands on (tx, ty).
+  function arm(side, sx, sy, tx, ty, bend) {
+    const dx = tx - sx, dy = ty - sy;
+    const dist = clamp(Math.hypot(dx, dy), 8, UPPER + FORE - 0.5);
+    const off = Math.acos(clamp((UPPER * UPPER + dist * dist - FORE * FORE) / (2 * UPPER * dist), -1, 1));
+    const a = Math.atan2(dy, dx) + off * bend;
+    const ex = sx + UPPER * Math.cos(a), ey = sy + UPPER * Math.sin(a);
+    const b = Math.atan2(sy + dist * Math.sin(Math.atan2(dy, dx)) - ey,
+                         sx + dist * Math.cos(Math.atan2(dy, dx)) - ex);
+    set("upperArm" + side, "transform", `translate(${sx} ${sy}) rotate(${deg(a)})`);
+    set("forearm" + side, "transform", `translate(${UPPER} 0) rotate(${deg(b - a)})`);
+  }
+
+  function render() {
+    const x = P.x + P.shake;
+    const base = groundY(P.x);
+    const gait = P.x / 17;
+    const bob = -Math.abs(Math.cos(gait)) * 5 * P.walk + P.breathe;
+
+    // Feet, in world coordinates
+    const foot = (home, offset) => {
+      const stride = Math.sin(gait + offset) * 28;
+      const lift = Math.max(0, Math.cos(gait + offset) * P.dir) * 16 * P.walk;
+      const fx = x + home * (1 - P.walk) + (stride + home * 0.3) * P.walk;
+      return { x: fx, y: groundY(fx) - lift };
+    };
+    const back = foot(-24, Math.PI);
+    const front = foot(24, 0);
+    front.y -= P.stomp;
+
+    // Hips follow the lean and bob
+    set("character", "transform", `translate(${x} ${base})`);
+    set("body", "transform", `translate(0 ${bob}) rotate(${P.lean} 0 ${HIP})`);
+    const hip = hx => {
+      const c = Math.cos(rad(P.lean)), s = Math.sin(rad(P.lean));
+      return { x: hx * c, y: HIP + hx * s + bob };
+    };
+    const leg = (id, h, f) => {
+      const fx = f.x - x, fy = f.y - base;
+      set(id, "d", `M${h.x} ${h.y} Q${(h.x + fx) / 2 + 7} ${(h.y + fy) / 2} ${fx} ${fy}`);
+    };
+    leg("leg-back", hip(-18), back);
+    leg("leg-front", hip(18), front);
+
+    // The horizon runs into whichever foot is rearmost and out of the foremost one
+    const lo = back.x < front.x ? back : front;
+    const hi = lo === back ? front : back;
+    set("ground-left", "d",
+      `M-2000 ${GROUND} L${trace(lo.x - 260, lo.x - 16).join(" L")} Q${lo.x - 4} ${groundY(lo.x)} ${lo.x} ${lo.y}`);
+    set("ground-right", "d",
+      `M${hi.x} ${hi.y} Q${hi.x + 4} ${groundY(hi.x + 4)} ${hi.x + 16} ${groundY(hi.x + 16)} ` +
+      `L${trace(hi.x + 16, Math.max(680, hi.x + 17)).join(" L")} H2900`);
+
+    // Face
+    set("head", "transform", `rotate(${P.head} 0 -152)`);
+    set("brow", "transform", `rotate(${P.brow} 20 -216)`);
+    const o = P.mouth;
+    set("mouth-path", "d",
+      `M33 -171 Q22 ${-171 - 7 * o} 11 ${-172 - o} Q21 ${-168 + 18 * o} 33 -171`);
+
+    // Lever
+    const angle = -30 + 60 * P.lever;
+    set("lever", "transform", `rotate(${angle} 762 344)`);
+    set("marker", "transform", `translate(${90 * P.lever} 0)`);
+
+    // Lever knob converted into body coordinates, for grabbing
+    const kx = 762 + 52 * Math.sin(rad(angle)) - x;
+    const ky = 344 - 52 * Math.cos(rad(angle)) - base - bob - HIP;
+    const c = Math.cos(rad(-P.lean)), s = Math.sin(rad(-P.lean));
+    const knob = { x: kx * c - ky * s, y: kx * s + ky * c + HIP };
+    const mix = (a, b) => a + (b - a) * P.grab;
+
+    arm("R", 6, -134, mix(P.hrx, knob.x), mix(P.hry, knob.y), P.bendR);
+    arm("L", -12, -134, P.hlx, P.hly, P.bendL);
+  }
+
+  /* ---------- Small reusable effects ---------- */
+
+  const shaft = $("arrow-shaft");
+  const shaftLength = shaft.getTotalLength();
+  let bounce;
+
+  function showPrompt() {
+    gsap.set("#prompt", { opacity: 1 });
+    gsap.fromTo(shaft,
+      { strokeDasharray: shaftLength, strokeDashoffset: shaftLength },
+      { strokeDashoffset: 0, duration: reduced ? 0 : 0.55, ease: "power1.inOut" });
+    gsap.fromTo("#arrow-head", { opacity: 0 }, { opacity: 1, duration: 0.15, delay: reduced ? 0 : 0.5 });
+    if (!reduced) {
+      bounce = gsap.fromTo("#prompt", { x: 0, y: 0 },
+        { x: -5, y: -13, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 0.55 });
+    }
+  }
+
+  function hidePrompt() {
+    if (bounce) bounce.kill();
+    gsap.killTweensOf([shaft, "#arrow-head", "#prompt"]);
+    gsap.set("#prompt", { opacity: 0, x: 0, y: 0 });
+  }
+
+  function stomp(tl, at, size) {
+    tl.to(P, { stomp: 30, duration: 0.12, ease: "power2.out" }, at)
+      .to(P, { stomp: 0, duration: 0.08, ease: "power3.in" }, ">")
+      .set(P, { dip: 4 + size * motion, ripple: size * 0.6 * motion, phase: 0 }, ">")
+      .to(P, { dip: 4, duration: 0.45, ease: "elastic.out(1, 0.35)" }, ">")
+      .to(P, { ripple: 0, phase: 110, duration: 0.5, ease: "power1.out" }, "<");
+  }
+
+  // Walk to a position. The gait is driven by distance, so feet stay in step.
+  function walkTo(tl, to, duration, dir) {
+    tl.set(P, { dir })
+      .to(P, { walk: 1, duration: 0.15 })
+      .to(P, { x: to, duration, ease: "none" }, "<")
+      .to(P, { walk: 0, duration: 0.2 }, ">-0.08");
+    return tl;
+  }
+
+  /* ---------- State machine ---------- */
+
+  let state = null;
+
+  const STATES = {
+    APPROACH: {
+      next: "THINK",
+      build(tl) {
+        if (reduced) {
+          tl.set(P, { x: REST_X })
+            .fromTo("#character", { opacity: 0 }, { opacity: 1, duration: 0.8 });
+          return;
+        }
+        const m = svg.getScreenCTM();
+        const start = Math.min(-80, m ? -m.e / m.a - 80 : -80);
+        tl.set(P, { x: start });
+        walkTo(tl, REST_X, (REST_X - start) / 150, 1);
+        tl.to(P, { head: 9, duration: 0.25 }).to(P, { head: 0, duration: 0.35 });
+      }
+    },
+
+    THINK: {
+      next: "SCRATCH",
+      build(tl) {
+        tl.to(P, { hrx: 36, hry: -153, head: 7, brow: 12, duration: 0.7, ease: "power2.inOut" })
+          .to(P, { hrx: 27, hry: -148, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" })
+          .to({}, { duration: 0.3 });
+      }
+    },
+
+    SCRATCH: {
+      next: "PAUSE",
+      build(tl) {
+        tl.to(P, { hrx: 68, hry: -200, head: 0, brow: -6, duration: 0.4, ease: "power1.in" })
+          .to(P, { hrx: -28, hry: -220, bendR: -1, head: 10, duration: 0.5, ease: "power1.out" })
+          .to(P, { hrx: -36, hry: -205, duration: 0.11, yoyo: true, repeat: 9, ease: "sine.inOut" })
+          .to(P, { hrx: 66, hry: -198, duration: 0.35, ease: "power1.in" })
+          .to(P, { ...HAND_R, head: 0, brow: 0, duration: 0.55, ease: "power2.out" });
+      }
+    },
+
+    PAUSE: {
+      next: "PROMPT",
+      build(tl) {
+        tl.to(P, { head: 8, brow: 4, duration: 0.3 })
+          .to({}, { duration: 0.7 });
+      }
+    },
+
+    PROMPT: {
+      next: null,   // waits for the user
+      build(tl) {
+        showPrompt();
+        tl.to(P, { breathe: 2.5 * motion, duration: 1.1, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      }
+    },
+
+    ANGRY_RESET: {
+      next: "PAUSE",
+      build(tl) {
+        hidePrompt();
+        gsap.set(["#label-open", "#marker"], { opacity: 1 });   // revealed by the first click, then stays
+        tl.to(P, { lever: 1, duration: 0.14, ease: "back.out(2)" }, 0)
+          .to(P, { breathe: 0, head: 14, brow: 0, duration: 0.2 }, 0)
+          // head snaps back, brow drops, mouth opens
+          .to(P, { head: -22, brow: 30, mouth: 1, lean: -9, hrx: 62, hry: -206, bendR: 1,
+                   hlx: -76, hly: -196, bendL: 1, duration: 0.18, ease: "back.out(3)" }, 0.45)
+          .set("#burst", { x: () => P.x - 4, y: 108, scale: 0.4, svgOrigin: "0 0" }, 0.5)
+          .to("#burst", { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 0.5)
+          // wave the arm, shake, stomp twice
+          .to(P, { hrx: 88, hry: -150, duration: 0.13, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0.65)
+          .to(P, { keyframes: { shake: [0, 6, -6, 6, -6, 5, -5, 3, 0].map(v => v * motion) },
+                   duration: 0.8, ease: "none" }, 0.65);
+        stomp(tl, 0.75, 15);
+        stomp(tl, 1.3, 15);
+        tl.to("#burst", { rotation: 7 * motion, duration: 0.09, yoyo: true, repeat: 9 }, 0.7)
+          .to("#burst", { opacity: 0, duration: 0.2 }, 1.8)
+          .to(P, { head: 6, lean: 0, ...HAND_R, ...HAND_L, mouth: 0.25, duration: 0.25 }, 1.8);
+        // march up, grab the knob and yank it back
+        walkTo(tl, REACH_X, 0.55, 1);
+        tl.to(P, { lean: 25, grab: 1, head: 8, hlx: -70, hly: -130, duration: 0.3, ease: "power2.in" })
+          .to(P, { lean: 30, duration: 0.18 })
+          .to(P, { lever: 0, lean: -8, mouth: 0.9, duration: 0.16, ease: "back.in(1.6)" })
+          .set("#label-no", { opacity: 1 })   // appears once he has switched it to NO, then stays
+          .set(P, { dip: 4 + 12 * motion, ripple: 8 * motion, phase: 0 })
+          .to(P, { dip: 4, duration: 0.4, ease: "elastic.out(1, 0.35)" })
+          .to(P, { ripple: 0, phase: 100, duration: 0.45 }, "<")
+          .to(P, { grab: 0, lean: 0, mouth: 0, ...HAND_R, ...HAND_L, duration: 0.3 }, "<0.15");
+        // back to his spot, then exhale
+        walkTo(tl, REST_X, 0.7, -1);
+        tl.to(P, { breathe: -7, head: -8, brow: 0, mouth: 0.35, duration: 0.45, ease: "sine.out" })
+          .to(P, { breathe: 0, head: 6, mouth: 0, duration: 0.65, ease: "sine.inOut" });
+      }
+    }
+  };
+
+  let timeline;
+
+  function go(name) {
+    if (timeline) timeline.kill();
+    state = name;
+    svg.dataset.state = name;
+    button.setAttribute("aria-disabled", String(name !== "PROMPT"));
+    const { build, next } = STATES[name];
+    timeline = gsap.timeline({ onComplete: next ? () => go(next) : null });
+    build(timeline);
+  }
+
+  /* ---------- Input ---------- */
+
+  // Clicks outside PROMPT are ignored, so a sequence can never be interrupted.
+  function press() {
+    if (state === "PROMPT") go("ANGRY_RESET");
+  }
+
+  button.addEventListener("click", press);
+  button.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    if (!e.repeat) press();
+  });
+
+  gsap.ticker.add(render);
+  go("APPROACH");
+  render();
+})();
+</script>
+</body>
+</html>
