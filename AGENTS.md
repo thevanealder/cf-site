@@ -4,7 +4,7 @@ Instructions for AI coding agents working in this repository.
 
 ## What this is
 
-A small static website, hosted on Cloudflare Pages from this Git repository. The owner adds pages over time by describing what they want to an AI agent.
+A small static website, hosted on Cloudflare Workers (static assets) from this Git repository. The owner adds pages over time by describing what they want to an AI agent.
 
 - Plain HTML and CSS. No framework, build step, package manager or dependencies.
 - `public/` is the web root. Everything inside it is publicly accessible.
@@ -27,9 +27,9 @@ Keep this tree up to date when you add, rename or remove a page.
 
 ## Deployment
 
-- The repository is synced with a Cloudflare Pages project. Treat a push to `main` as publishing to the live site.
+- The repository is synced with a Cloudflare Worker named `site`, live at https://site.the-vane-alder.workers.dev/. Treat a push to `main` as publishing to the live site.
 - Commit or push only when the owner asks.
-- Cloudflare Pages serves `public/name.html` at `/name`. Use the extensionless form in links.
+- Cloudflare serves `public/name.html` at `/name`. Use the extensionless form in links.
 
 ## Adding a page
 
@@ -69,4 +69,4 @@ Follow these unless the owner asks for a different look for a particular page.
 python3 -m http.server 8000 --directory public
 ```
 
-Open `http://localhost:8000/oluja.html`. The local server needs the `.html` extension; Cloudflare Pages does not. Check both light and dark themes and a narrow (mobile) width.
+Open `http://localhost:8000/oluja.html`. The local server needs the `.html` extension; the live site does not. Check both light and dark themes and a narrow (mobile) width.
