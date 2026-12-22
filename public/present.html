@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Not just yet</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f3ede1; --ink: #2f3236; --soft: #6a6760; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--ink);
+    background: radial-gradient(ellipse 90% 70% at 50% 40%, #f8f3e9, transparent 75%), var(--paper);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* paper grain */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  .present {
+    width: clamp(9rem, 34vw, 13rem);
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: breathe 7s ease-in-out infinite;
+  }
+  .present .faint { stroke-width: .8; opacity: .45; }
+  @keyframes breathe {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.012); }
+  }
+
+  .countdown {
+    margin: 2.25rem 0 0;
+    font-size: clamp(1.15rem, 4vw, 1.5rem);
+    font-style: italic;
+    color: var(--soft);
+  }
+  #clock { font-style: normal; color: var(--ink); white-space: nowrap; }
+  /* fixed-width digit cells, so nothing jitters even in fonts without tabular figures */
+  #clock .d { display: inline-block; width: .65em; text-align: center; font-variant-numeric: tabular-nums lining-nums; }
+
+  [hidden] { display: none !important; }
+
+  .open {
+    position: relative;
+    display: inline-block;
+    margin-top: 2.75rem;
+    padding: .25rem .15rem .6rem;
+    max-width: 16ch;
+    color: var(--ink);
+    text-decoration: none;
+    text-wrap: balance;
+    font-family: "Didot", "Bodoni 72", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: clamp(2.1rem, 8vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+  }
+  .open::before, .open::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 0;
+    height: 2px;
+    background: var(--ink);
+  }
+  .open::before { opacity: .18; }
+  .open::after { transform: scaleX(0); transform-origin: left; transition: transform .7s ease; }
+  .open:hover::after, .open:focus-visible::after { transform: scaleX(1); }
+  .open:focus-visible { outline: 2px solid var(--ink); outline-offset: .5rem; border-radius: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .present { animation: none; }
+    .open::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <svg class="present" viewBox="0 0 200 200" aria-hidden="true">
+    <!-- box -->
+    <path d="M42 92 C41 120 43 149 44 172 C78 174 122 171 157 173 C156 146 159 118 158 93"/>
+    <path class="faint" d="M45 95 C45 122 46 148 47 169 M155 96 C154 122 154 148 153 170 M46 176 C82 177 120 175 154 176"/>
+    <!-- lid -->
+    <path d="M33 71 C76 69 124 72 168 70 C167 77 169 85 167 92 C123 94 76 91 34 93 C35 85 32 78 33 71 Z"/>
+    <path class="faint" d="M36 74 C80 73 122 75 164 73"/>
+    <!-- ribbon -->
+    <path d="M91 71 C90 105 92 140 91 172 M109 71 C110 104 108 139 110 172"/>
+    <!-- bow -->
+    <path d="M97 69 C82 62 58 55 62 42 C66 30 90 47 99 66"/>
+    <path d="M102 68 C110 49 133 31 139 43 C144 55 120 64 103 69"/>
+    <path class="faint" d="M93 64 C84 57 70 50 68 45 M108 63 C116 52 128 42 133 44"/>
+    <path d="M97 70 C91 74 85 80 80 87 M103 70 C110 73 115 79 121 85"/>
+    <path d="M95 66 C99 62 105 64 104 69 C102 73 96 73 95 66 Z"/>
+    <!-- shadow -->
+    <path class="faint" d="M30 182 C70 180 135 184 174 180 M52 187 C86 186 118 188 146 186"/>
+  </svg>
+
+  <p class="countdown" id="countdown">open in <span id="clock" role="timer">&ndash;</span></p>
+
+  <a class="open" id="early" href="./linea.html">or click here to open now</a>
+  <a class="open" id="ready" href="/megan-present-26" hidden>open your present</a>
+
+<script>
+  const TARGET_ISO = "2026-12-24T22:00:00+01:00";   // the moment the present opens
+
+  // Testing only:  ?preview=before   stays on the countdown
+  //                ?preview=soon     the time arrives 10 seconds from now
+  //                ?preview=after    the time has already passed
+  const preview = new URLSearchParams(location.search).get("preview");
+
+  let target = Date.parse(TARGET_ISO);
+  if (preview === "soon") target = Date.now() + 10000;
+  if (preview === "after") target = Date.now();
+  if (preview === "before" && target <= Date.now()) target = Date.now() + 86400000;
+
+  const clock = document.getElementById("clock");
+  let shown = "";
+  let timer;
+
+  function tick() {
+    const left = target - Date.now();
+    if (left <= 0) {
+      clearInterval(timer);
+      document.getElementById("countdown").hidden = true;
+      document.getElementById("early").hidden = true;
+      document.getElementById("ready").hidden = false;
+      return;
+    }
+
+    const total = Math.max(0, Math.ceil(left / 1000));
+    const two = n => String(n).padStart(2, "0");
+    const days = Math.floor(total / 86400);
+    const text = (days ? days + "d " : "") +
+      two(Math.floor(total / 3600) % 24) + "h " +
+      two(Math.floor(total / 60) % 60) + "m " +
+      two(total % 60) + "s";
+
+    if (text === shown) return;
+    shown = text;
+    clock.innerHTML = text.replace(/\d/g, '<span class="d">$&</span>');
+    clock.setAttribute("aria-label", text);
+  }
+
+  timer = setInterval(tick, 250);
+  tick();
+  // catch up at once when a sleeping tab or restored page comes back
+  document.addEventListener("visibilitychange", tick);
+  window.addEventListener("pageshow", tick);
+</script>
+</body>
+</html>

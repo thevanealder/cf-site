@@ -14,9 +14,11 @@ A small static website, hosted on Cloudflare Pages from this Git repository. The
 
 ```
 public/
-  index.html   /        Landing page: a single playful line, "Curious, aren't we? :P"
+  index.html   /        Landing page: a single playful line, "Curious, are we? :P"
   linea.html   /linea   Interactive line animation about "Megan's Present": a character who keeps switching it back to "NO" (SVG, GSAP from cdnjs)
+  megan-present-26/index.html   /megan-present-26   Placeholder for the present
   oluja.html   /oluja   Croatian song lyrics beside an English translation, with language notes
+  present.html /present  Countdown to 2026-12-24 22:00 CET, then "open your present"; links to linea.html before that
 AGENTS.md               This file
 CLAUDE.md               Imports this file for Claude Code
 ```
