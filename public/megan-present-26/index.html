@@ -7,41 +7,1063 @@
 <meta name="color-scheme" content="light">
 <title>For Megan</title>
 <link rel="icon" href="data:,">
+<script>document.documentElement.className = "js";</script>
 <style>
-  :root { --paper: #f3ede1; --ink: #2f3236; }
+  :root {
+    --desk: #e9e1d1;
+    --paper: #f5f0e5;
+    --ink: #2f3236;
+    --soft: #6a6760;
+    --rule: rgba(47, 50, 54, .22);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
   * { box-sizing: border-box; }
-  html { background: var(--paper); }
+  html { background: var(--desk); -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1.5rem;
-    text-align: center;
+    padding: 1.5rem 1rem 6rem;
     color: var(--ink);
-    background: radial-gradient(ellipse 90% 70% at 50% 40%, #f8f3e9, transparent 75%), var(--paper);
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-family: var(--serif);
+    font-size: clamp(1.05rem, .98rem + .35vw, 1.2rem);
+    line-height: 1.7;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
+
+  /* paper grain */
   body::after {
     content: "";
     position: fixed;
     inset: 0;
+    z-index: 5;
     pointer-events: none;
     opacity: .22;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
-  h1 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.75rem); font-weight: 400; font-style: italic; text-wrap: balance; }
-  h1::after { content: ""; display: block; width: 3.5rem; height: 1px; margin: 1.75rem auto 0; background: var(--ink); opacity: .4; }
+
+  /* ---- the sheet ---- */
+  .sheet {
+    max-width: 40rem;
+    min-height: calc(100vh - 7.5rem);
+    min-height: calc(100svh - 7.5rem);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 8vw, 4.5rem) clamp(1.5rem, 8vw, 4.5rem);
+    /* the script adds watercolour spills on top of this, different for every chapter */
+    background-color: var(--paper);
+    background-image: linear-gradient(90deg, rgba(90, 70, 40, .07), transparent 2.5rem);
+    background-repeat: no-repeat;
+    background-blend-mode: multiply;
+    border: 1px solid rgba(90, 70, 40, .14);
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(70, 52, 28, .1), 0 14px 36px -18px rgba(70, 52, 28, .35);
+  }
+  .js .sheet { cursor: pointer; }
+  .js .chapter { display: none; }
+  .js .chapter.active { display: block; }
+  .chapter + .chapter { margin-top: 5rem; }
+  .js .chapter + .chapter { margin-top: 0; }
+
+  h2 { margin: 0 0 2.75rem; text-align: center; font-weight: 400; line-height: 1.25; }
+  .num {
+    display: block;
+    font-size: .95rem;
+    font-variant: small-caps;
+    letter-spacing: .14em;
+    color: var(--soft);
+  }
+  .sub { display: block; margin-top: .6rem; font-size: clamp(1.6rem, 5.5vw, 2.1rem); font-style: italic; text-wrap: balance; }
+  h2::after { content: ""; display: block; width: 3rem; height: 1px; margin: 1.5rem auto 0; background: var(--ink); opacity: .35; }
+  p { margin: 0 0 1.15em; text-wrap: pretty; }
+
+  /* ---- imaginary conversations ---- */
+  .dialogue {
+    margin: 0 0 2.25rem;
+    padding: .15rem 0 .15rem 1.35rem;
+    border-left: 1px solid var(--rule);
+    font-style: italic;
+  }
+  .dialogue p { margin: 0 0 .3em; padding-left: .5em; text-indent: -.5em; }
+  .dialogue p:last-child { margin: 0; }
+
+  /* ---- notes ---- */
+  .note {
+    margin: 1.75rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-size: .94em;
+    color: #4c4d4d;
+  }
+  .note p:last-child { margin: 0; }
+
+  .break { margin: 2.25rem 0; text-align: center; letter-spacing: .5em; padding-left: .5em; color: var(--soft); }
+
+  /* ---- book tables: hairline horizontal rules only ---- */
+  table {
+    margin: 1.9rem auto 2.1rem;
+    min-width: min(100%, 22rem);
+    max-width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    line-height: 1.45;
+    font-variant-numeric: lining-nums tabular-nums;
+    text-align: left;
+  }
+  th, td { padding: .65rem .8rem; vertical-align: baseline; font-weight: 400; text-align: left; }
+  thead th { font-size: .88rem; font-style: italic; color: var(--soft); border-bottom: 1px solid var(--rule); }
+  tbody tr + tr > * { border-top: 1px solid var(--rule); }
+  tbody + tbody { border-top: 1px solid var(--ink); }
+  .key { white-space: nowrap; letter-spacing: .03em; }
+  .aside { font-size: .9em; color: var(--soft); }
+  .but { font-size: .72rem; letter-spacing: .14em; color: var(--soft); text-align: center; }
+  table.contrast th, table.contrast td { padding-left: .5rem; padding-right: .5rem; }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* E or I after a consonant, where it belongs to the story: soft red with a hand-drawn underline */
+  .f {
+    color: #99463b;
+    padding-bottom: .12em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.6C8 3.4 14 6 22 4.4S34 3.2 39 4.6M5 6.8C15 5.6 24 6.6 33 5.4' fill='none' stroke='%2399463b' stroke-opacity='.5' stroke-width='1' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 100% .32em no-repeat;
+  }
+
+  /* ---- cover and dedication ---- */
+  .front { text-align: center; }
+  .sheet.cover, .sheet.dedicated { display: flex; flex-direction: column; }
+  .js .sheet .front.active { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; }
+  h1 { margin: 0; font-size: clamp(3.75rem, 17vw, 6.5rem); font-weight: 400; line-height: 1.1; letter-spacing: .02em; }
+  .byline { margin: 2.5rem 0 0; font-size: .95rem; font-style: italic; letter-spacing: .04em; line-height: 1.9; }
+  .dedication p { margin: 0; font-size: clamp(1.85rem, 6.5vw, 2.5rem); font-style: italic; }
+
+  /* dark brown cloth */
+  .sheet.cover {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .55 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),
+      linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 225, 180, .07) 1.6rem, rgba(0, 0, 0, .18) 2rem, transparent 3.5rem),
+      radial-gradient(ellipse 110% 80% at 50% 35%, #4a2f20, #2c1b12);
+    border-color: #24150d;
+    border-radius: 3px 6px 6px 3px;
+    box-shadow: 0 2px 4px rgba(50, 30, 12, .35), 0 22px 44px -20px rgba(50, 30, 12, .65);
+  }
+  /* antique gold, a little uneven like worn gilt */
+  .sheet.cover h1, .sheet.cover .byline {
+    color: #c9a45c;
+    background: linear-gradient(105deg, #b48d48, #e3c780 30%, #bd9751 52%, #d9ba70 74%, #ab8442);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---- navigation ---- */
+  nav {
+    position: fixed;
+    z-index: 4;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.5rem, 4vw, 2rem);
+    padding: .7rem .75rem calc(.7rem + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--desk) 35%);
+    font-size: .95rem;
+    color: var(--soft);
+  }
+  .js nav { display: flex; }
+  button {
+    min-width: 6rem;
+    min-height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: italic 1em var(--serif);
+    cursor: pointer;
+  }
+  button:disabled { opacity: .25; cursor: default; }
+  .jump { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; }
+  #indicator { border-bottom: 1px solid var(--rule); font-variant: small-caps; letter-spacing: .08em; }
+  .jump select { position: absolute; inset: 0; width: 100%; opacity: 0; font: 16px var(--serif); cursor: pointer; }
+  button:focus-visible, .jump:focus-within { outline: 1px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+
+  /* ---- pages: a fixed sheet that fits the screen; long chapters flow sideways into columns ---- */
+  .js .sheet {
+    height: calc(100vh - 7.5rem);
+    height: calc(100svh - 7.5rem);
+    min-height: 0;
+    max-height: 58rem;
+  }
+  .js .view { height: 100%; overflow: hidden; overflow: clip; }
+  .js .sheet.cover .view, .js .sheet.dedicated .view { display: flex; flex-direction: column; flex: 1; }
+  .js .chapter:not(.front) { position: relative; column-fill: auto; }
+  .js .chapter:not(.front) > :last-child, .chapter > .keep:last-child > :last-child { margin-bottom: 0; }
+  .keep, table, tr, .note, .dialogue p, .break { break-inside: avoid; }
+  h2 { break-inside: avoid; break-after: avoid; }
+  p { orphans: 2; widows: 2; }
+  .js .sheet { padding-top: clamp(1.5rem, 6vh, 4.5rem); padding-bottom: clamp(1.5rem, 6vh, 4.5rem); }
+
+  /* short screens, such as a phone held sideways */
+  @media (max-height: 500px) {
+    body { padding-top: .5rem; padding-bottom: 3.75rem; font-size: 1rem; line-height: 1.55; }
+    .js .sheet { height: calc(100vh - 4.25rem); height: calc(100svh - 4.25rem); padding-top: 1rem; padding-bottom: 1rem; }
+    nav { padding-top: .25rem; padding-bottom: calc(.25rem + env(safe-area-inset-bottom)); }
+    h2 { margin-bottom: 1rem; }
+    h2::after { margin-top: .6rem; }
+    .sub { margin-top: .2rem; font-size: 1.4rem; }
+    th, td { padding-top: .3rem; padding-bottom: .3rem; }
+    table { margin: 1rem auto; }
+    h1 { font-size: 3.5rem; }
+    .byline { margin-top: 1rem; }
+  }
+
+  /* ---- turning leaf ---- */
+  .leaf {
+    position: fixed;
+    z-index: 3;
+    margin: 0;
+    min-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    backface-visibility: hidden;
+  }
+
+  @media (max-width: 420px) {
+    body { padding-left: .5rem; padding-right: .5rem; }
+    .sheet { padding-left: 1.25rem; padding-right: 1.25rem; }
+    th, td { padding-left: .5rem; padding-right: .5rem; }
+    table.contrast th, table.contrast td { padding-left: .25rem; padding-right: .25rem; }
+    button { min-width: 4rem; }
+    nav { gap: .25rem; padding-left: .25rem; padding-right: .25rem; font-size: .85rem; }
+  }
+  @media print {
+    .js .sheet { height: auto; max-height: none; }
+    .js .view { overflow: visible; }
+    .js .chapter { display: block; left: 0 !important; height: auto !important; width: auto !important; columns: auto !important; }
+    nav { display: none !important; }
+  }
 </style>
 </head>
 <body>
-  <!-- REPLACE WITH FINAL PRESENT -->
-  <main>
-    <h1>Your present is being unwrapped.</h1>
-  </main>
+
+<main class="sheet" id="sheet">
+<div class="view" id="view">
+
+  <article class="chapter front binding active">
+    <h1>Italian</h1>
+    <p class="byline">Written by a boy from Serbia<br>for a girl from Poland</p>
+  </article>
+
+  <article class="chapter front dedication">
+    <p>For Megan</p>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 1</span><span class="sub">Say A</span></h2>
+    <p>This is a story about vowels. So let’s establish the pronunciation of the vowels first.</p>
+    <p>When I talk about the letters A, E, I, O, U – the sounds that I’m referring to are how those letters sound in Polish or Italian. Not English. In English, they’re ambiguous.</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Vowel</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A</th><td>not the A in May. The A in mark.</td></tr>
+        <tr><th scope="row">E</th><td>not the E in me. The E in men.</td></tr>
+        <tr><th scope="row">I</th><td>not the I in mine. The I in kick.</td></tr>
+        <tr><th scope="row">O</th><td>think of more.</td></tr>
+        <tr><th scope="row">U</th><td>think of full.</td></tr>
+      </tbody>
+    </table>
+    <p>But I’m over-complicating this. Just think of how the vowels A, E, I, O, U sound in Polish or Italian. :)</p>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 2</span><span class="sub">Open-Close</span></h2>
+    <p>Now let’s compare the vowels A, O, U to the vowels E, I.</p>
+    <p>A, O, U – they are called open vowels, because the tongue is placed low in your mouth when you pronounce them.</p>
+    <p>E, I – closed vowels. The tongue is placed higher, closer to the roof of your mouth.</p>
+    <p>Try saying them out loud. Even whispering them is enough. You’ll feel how your jaw, and hence your whole face relaxes when you say A, O, U. Then try E, I. You’ll feel your jaw move forward and your whole face takes the shape of a smile or a grin. It’s micro movement, but you should still be able to feel it.</p>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 3</span><span class="sub">Friction</span></h2>
+    <p>Vowels are not that interesting on their own. They have important implications for singing, for example. We can explore that subject separately, if you are interested.</p>
+    <p>Every good story needs friction, so…</p>
+    <p>Where vowels become interesting in our story, is when they are combined with consonants, specifically velar sounds. These sounds are K, G and H. To make velar sounds, the back of your tongue needs to touch your soft palate (the velum).</p>
+    <p>We can disregard H, because it’s silent in Italian. So let’s focus on K.</p>
+    <p>Combining a velar sound with an open vowel is not problematic. The air flows through somehow. Combining them with closed vowels, however, is where friction happens.</p>
+    <p>Try saying KA, KO, KU (Serbo-Polish transcription) out loud. No problem.</p>
+    <p>Try saying <span class="f">KE</span>, <span class="f">KI</span> (again, Serbo-Polish transcription). It doesn’t sound right. It feels like mixing things that shouldn’t be mixed. Your throat struggles a little. If you can’t feel it, try whispering them really loud. Make it really breathy.</p>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 4</span><span class="sub">Romance Doesn’t Like Friction</span></h2>
+    <p>So, I is stronger than E, and both are stronger than A, O, U.</p>
+    <p>K is stronger than G. If you really want to feel that friction, go with <span class="f">KI</span>. Maybe with <span class="f">KE</span>. <span class="f">GI</span> and <span class="f">GE</span> are weaker. But the principle is the same. And you should be able to feel all of that, with different intensities.</p>
+    <p>Just a reminder: here, when I talk of K and G, as well as all the vowels, I’m talking about how we pronounce them in Serbian and Polish.</p>
+    <p>Here’s the twist. Romance languages don’t like that friction. :)</p>
+    <p>If we look at Spanish, the letter C is pronounced in one way when combined with open vowels (A, O, U) and it’s pronounced differently when combined with closed vowels (E, I).</p>
+    <table>
+      <thead><tr><th scope="col">Spanish</th><th scope="col">Serbo-Polish transcription</th></tr></thead>
+      <tbody>
+        <tr><td>Casa</td><td>Kasa</td></tr>
+        <tr><td>Cosa</td><td>Kosa</td></tr>
+        <tr><td>Culo</td><td>Kulo</td></tr>
+      </tbody>
+      <tbody>
+        <tr><td><span class="f">Ce</span>na</td><td><span class="f">Se</span>na</td></tr>
+        <tr><td><span class="f">Ci</span>ta</td><td><span class="f">Si</span>ta</td></tr>
+      </tbody>
+    </table>
+    <p>See how C is K when it’s adjacent to open vowels. But it becomes S when it’s adjacent to closed vowels. That’s because the Spanish language is avoiding friction. There’s friction between K and E. But there’s no friction between S and E, because S is close to your teeth.</p>
+    <p>Now Italian.</p>
+    <aside class="note">
+      <p>NOTE: When I listen to Italians from certain regions say “<span class="f">Ci</span>ao”, I hear “Czao” (Polish transcription) / “Čao” (Serbian transcription). In other regions, I hear “Ćao” (Serbian transcription). I will stick with the pronunciation that I hear, so: “<span class="f">Ci</span>ao” will be “Ćao”.</p>
+      <p>CAVEAT: This is how I hear it. In reality, the pronunciation is much closer to Cz/Č.</p>
+    </aside>
+    <p>Let’s look at the friction.</p>
+    <table>
+      <thead><tr><th scope="col">Italian</th><th scope="col">Serbo-Polish transcription</th></tr></thead>
+      <tbody>
+        <tr><td>Casa</td><td>Kasa</td></tr>
+        <tr><td>Cosa</td><td>Kosa</td></tr>
+        <tr><td>Culo</td><td>Kulo</td></tr>
+      </tbody>
+      <tbody>
+        <tr><td><span class="f">Ce</span>na</td><td><span class="f">Će</span>na</td></tr>
+        <tr><td><span class="f">Ci</span>ta</td><td><span class="f">Ći</span>ta</td></tr>
+      </tbody>
+    </table>
+    <p>C is K when adjacent to open vowels, but it becomes Ć when adjacent to closed vowels. Same pattern as Spanish, just different substitution. In Spanish, it’s S. In Italian, it’s Ć.</p>
+    <p>When you look at it, both languages are just avoiding friction.</p>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 5</span><span class="sub">Romance Is Complicated</span></h2>
+    <p>Italian has the “sh” sound, like the word ship in English. That’s the sound that’s written as Š in Serbian and the Serbian pronunciation is very close to Italian pronunciation. Polish is a little different. It has SZ which is a little harder and Ś that is a little softer than Š. So Italian sh sits somewhere in between, which is why I’ll use the Serbian Š in my explanation. But feel free to think of it as SZ, or just remember the Italian sound.</p>
+    <p>If we apply the rule from the previous chapter, we end up with words that are hard to pronounce. As before – A, O, U won’t cause problems, but – E, I will.</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">sca</th><td>ska</td></tr>
+        <tr><th scope="row">sco</th><td>sko</td></tr>
+        <tr><th scope="row">scu</th><td>sku</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row"><span class="f">sce</span></th><td><span class="f">sće</span></td></tr>
+        <tr><th scope="row"><span class="f">sci</span></th><td><span class="f">sći</span></td></tr>
+      </tbody>
+    </table>
+    <p>Sće and <span class="f">sći</span> are very hard to pronounce. Seems like romance languages (specifically Italian) created a problem by running away from the original friction (<span class="f">KE</span> and <span class="f">KI</span>). Now there’s more, different friction (<span class="f">sće</span> and <span class="f">sći</span>).</p>
+    <p>How do we solve a broken rule? Do we go back to the drawing board and create a better writing system? Hell no! We introduce EXCEPTIONS TO THE RULE.</p>
+    <p>So we end up with:</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">sca</th><td>ska</td></tr>
+        <tr><th scope="row">sco</th><td>sko</td></tr>
+        <tr><th scope="row">scu</th><td>sku</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row"><span class="f">sce</span></th><td><span class="f">še</span></td></tr>
+        <tr><th scope="row"><span class="f">sci</span></th><td><span class="f">ši</span></td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 6</span><span class="sub">Badass Romance</span></h2>
+    <p>Now we’ve established our exceptions for <span class="f">sce</span> (<span class="f">še</span>) and <span class="f">sci</span> (<span class="f">ši</span>). But wait! What if we want to say ša, or šo, or šu? How do we write that down?!</p>
+    <p>Well, how about… we take those exceptions… and turn them into rulez (with a z)! Turning exceptions into rules – that’s so badass!</p>
+    <p>If “<span class="f">sce</span>” produces the š sound and “<span class="f">sci</span>” does it too, we can take one of those and use it. I is stronger than E, so, logically, we should go with <span class="f">SCI</span>. When I want ša, I can just write <span class="f">sci</span>a. When I want šo, I’ll write <span class="f">sci</span>o. And for šu, I’ll write <span class="f">sci</span>u.</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="f">SCI</span>A</th><td>ŠA</td><td class="aside">(e.g. <span class="f">sci</span>arpa)</td></tr>
+        <tr><th scope="row"><span class="f">SCI</span>O</th><td>ŠO</td><td class="aside">(e.g. <span class="f">sci</span>occo)</td></tr>
+        <tr><th scope="row"><span class="f">SCI</span>U</th><td>ŠU</td><td class="aside">(e.g. pro<span class="f">sci</span>utto)</td></tr>
+      </tbody>
+    </table>
+    <p>Notice how <span class="f">sci</span> is always š when it’s in front of a vowel. Just remember that I is the strongest (best at making friction) and you’ll remember that you need to use it to get š for ša, šo and šu.</p>
+    <p class="break" role="separator">***</p>
+    <p>Intuitively, we can do the same if we want “ća”, “ćo” or “ću”. We’ll again use “I” – the stronger out of the two closed vowels and we have:</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="f">CI</span>A</th><td>ĆA</td><td class="aside">(e.g., <span class="f">ci</span>ao)</td></tr>
+        <tr><th scope="row"><span class="f">CI</span>O</th><td>ĆO</td><td class="aside">(e.g., <span class="f">ci</span>occolato)</td></tr>
+        <tr><th scope="row"><span class="f">CI</span>U</th><td>ĆU</td><td class="aside">(e.g., <span class="f">ci</span>uffo)</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 7</span><span class="sub">Romance Needs Friction</span></h2>
+    <div class="dialogue">
+      <p>“Are you happy?”</p>
+      <p>“Kinda.”</p>
+      <p>“What do you mean – kinda?”</p>
+      <p>“Pff.”</p>
+      <p>“I just created a frictionless Romance system for you. I expected a different reaction.”</p>
+      <p>“Expected?”</p>
+      <p>“Wanted.”</p>
+      <p>“Wanted?”</p>
+      <p>“Hoped for… Okay, what do you want?”</p>
+      <p>“I kinda miss friction. It’s not romantic without it.”</p>
+      <p>“What?! I went through all of this, created this system, so you can say…”</p>
+      <p>“...that I don’t like it? Yes.”</p>
+      <p>“And that you want friction after all?!”</p>
+      <p>“Yes.”</p>
+      <p>“Now how do we accomplish that?!”</p>
+      <p>“You tell me.”</p>
+      <p>“Let’s… Let’s throw it all away! And go back to friction.”</p>
+      <p>“Go back?”</p>
+      <p>“Back to the original friction! We can burn everything down, go back to where we started!”</p>
+      <p>“Nah, that’s boring.”</p>
+      <p>“Boring? So what then? You want me to keep the system?”</p>
+      <p>“Aha.”</p>
+      <p>“The system that I’ve built to avoid friction?”</p>
+      <p>“Aha.”</p>
+      <p>“And introduce friction back to it?!”</p>
+      <p>“If you say so.”</p>
+      <p>“I didn’t… I said…”</p>
+      <p>“But you’ll do it?”</p>
+      <p>“No!”</p>
+      <p>“You know you will.”</p>
+      <p>“I won’t!”</p>
+      <p>“You know you want to.”</p>
+      <p>“I absolutely do not want to! You know what that would do to my brain?!”</p>
+      <p>“Mhm.”</p>
+      <p>“You are cruel!”</p>
+      <p>“Not at all. I just like making you uncomfortable.”</p>
+    </div>
+    <p>Okay. So, if we want to have friction, but we don’t want to undo everything, we can introduce an isolated undo mechanism. Let’s throw in the letter H. It’s not used anywhere else in the language, and it’s one of the consonants that brings friction, so it’s a perfect match.</p>
+    <p>Since we now want <span class="f">KE</span> and <span class="f">KI</span>, but we already said that <span class="f">CE</span> and <span class="f">CI</span> are <span class="f">ĆE</span> and <span class="f">ĆI</span> (to avoid friction), we can write <span class="f">CHE</span> and <span class="f">CHI</span> for <span class="f">KE</span> and <span class="f">KI</span>. That way, H undoes the friction avoidance.</p>
+    <p>Same for <span class="f">SCE</span> (<span class="f">ŠE</span>) and <span class="f">SCI</span> (<span class="f">ŠI</span>). <span class="f">SCHE</span> is <span class="f">SKE</span> and <span class="f">SCHI</span> is <span class="f">SKI</span>.</p>
+    <table class="contrast">
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th><th scope="col">Contrast</th><th scope="col">Written with H</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="key"><span class="f">ce</span></th><td><span class="f">će</span></td><td class="but">BUT</td><th scope="row" class="key"><span class="f">che</span></th><td><span class="f">ke</span></td></tr>
+        <tr><th scope="row" class="key"><span class="f">ci</span></th><td><span class="f">ći</span></td><td class="but">BUT</td><th scope="row" class="key"><span class="f">chi</span></th><td><span class="f">ki</span></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row" class="key"><span class="f">sce</span></th><td><span class="f">še</span></td><td class="but">BUT</td><th scope="row" class="key"><span class="f">sche</span></th><td><span class="f">ske</span></td></tr>
+        <tr><th scope="row" class="key"><span class="f">sci</span></th><td><span class="f">ši</span></td><td class="but">BUT</td><th scope="row" class="key"><span class="f">schi</span></th><td><span class="f">ski</span></td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 8</span><span class="sub">Older Children Are Fucked Up</span></h2>
+    <p>K is cool. K creates obvious friction. G is like an older child. It doesn’t create that much friction, so it needs special attention.</p>
+    <aside class="note">
+      <p>Let’s take the word <em><span class="f">ge</span>lato</em>. Similar to “<span class="f">ci</span>ao”, I hear it as either “<span class="f">dže</span>lato” (Polish: <span class="f">dże</span>lato) or “<span class="f">đe</span>lato” (Polish: <span class="f">dźe</span>lato), depending on the region. Same caveat as in Chapter 4: I’ll keep <span class="f">đe</span>lato, although <span class="f">dže</span>lato is closer to standard pronunciation.</p>
+    </aside>
+    <p>Same as K, G creates friction with closed vowels – E and I. So we have:</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GA</th><td>GA</td></tr>
+        <tr><th scope="row">GO</th><td>GO</td></tr>
+        <tr><th scope="row">GU</th><td>GU</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row"><span class="f">GE</span></th><td><span class="f">ĐE</span></td></tr>
+        <tr><th scope="row"><span class="f">GI</span></th><td><span class="f">ĐI</span></td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 9</span><span class="sub">But I Want Friction</span></h2>
+    <div class="dialogue">
+      <p>“Where’s my friction?”</p>
+      <p>“The one that I worked so hard to avoid and then you made me re-introduce it?”</p>
+      <p>“Made you?”</p>
+      <p>“Asked.”</p>
+      <p>“Good boy. So – where’s my friction?”</p>
+      <p>“You have it. I gave you H to undo the frictionless.”</p>
+      <p>“What about older children?”</p>
+      <p>“I know where this is going.”</p>
+      <p>“You do, don’t you?”</p>
+      <p>“Don’t push me!”</p>
+      <p>“Or what?”</p>
+      <p>“I don’t have an answer to that question.”</p>
+    </div>
+    <p>H re-introduces friction for G the same way it did for K. If we want to have the sounds <span class="f">GE</span> and <span class="f">GI</span>, and not <span class="f">ĐE</span> and <span class="f">ĐI</span>, we use H.</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GA</th><td>GA</td></tr>
+        <tr><th scope="row">GO</th><td>GO</td></tr>
+        <tr><th scope="row">GU</th><td>GU</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row"><span class="f">GE</span></th><td><span class="f">ĐE</span></td></tr>
+        <tr><th scope="row"><span class="f">GI</span></th><td><span class="f">ĐI</span></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row"><span class="f">GHE</span></th><td><span class="f">GE</span></td></tr>
+        <tr><th scope="row"><span class="f">GHI</span></th><td><span class="f">GI</span></td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 10</span><span class="sub">Older Children Can Be Badass, Too</span></h2>
+    <p>We found a way to produce “ĆA”, “ĆO”, “ĆU”, by using “<span class="f">CI</span>A”, “<span class="f">CI</span>O”, “<span class="f">CI</span>U”.</p>
+    <p>The same rules apply when we need “ĐA”, “ĐO”, “ĐU”. We get it by using the STRONGER out of the two closed vowels – I.</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GA</th><td>GA</td></tr>
+        <tr><th scope="row">GO</th><td>GO</td></tr>
+        <tr><th scope="row">GU</th><td>GU</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row"><span class="f">GI</span>A</th><td>ĐA</td></tr>
+        <tr><th scope="row"><span class="f">GI</span>O</th><td>ĐO</td></tr>
+        <tr><th scope="row"><span class="f">GI</span>U</th><td>ĐU</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 11</span><span class="sub">Older Children Are Important</span></h2>
+    <div class="dialogue">
+      <p>“I feel bad for the older children.”</p>
+      <p>“Why?”</p>
+      <p>“Well it’s not their fault that they are fucked up.”</p>
+      <p>“True.”</p>
+      <p>“Can you do something for them?”</p>
+      <p>“Like what?”</p>
+      <p>“Let’s give them another role. Make them feel more important.”</p>
+      <p>“I know just the thing!”</p>
+      <p>“You do?”</p>
+      <p>“Hold my beer!”</p>
+    </div>
+    <p>G plays another role. When combined with N, it produces Ń (Polish transcription).</p>
+    <p>How to remember this intuitively? If you try to pronounce the combination GN really quickly, your tongue will get stuck on the roof of your mouth and your throat will rise with tension. That’s exactly the home for the Ń sound.</p>
+    <p>Here are a few examples:</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Word</th><th scope="col">Sound</th><th scope="col">Remark</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Gnoc<span class="f">chi</span></th><td>Ńo<span class="f">ki</span></td><td class="aside">(we’re talking about Italian, we have to mention food)</td></tr>
+        <tr><th scope="row">Bagno</th><td>Bańo</td><td class="aside">(it might be useful on your trip)</td></tr>
+        <tr><th scope="row">Spagna</th><td>Spańa</td><td class="aside">(this one is obvious, right?)</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="chapter">
+    <h2><span class="num">Chapter 12</span><span class="sub">The Break-Up</span></h2>
+    <p>All good things must come to an end. This story started as “a girl asks a boy to explain the difference between Inglese and fami<span class="f">gli</span>a”. It’s such a nice feeling to complete the cycle and finish the story back where it started. Sad, but nice. Warm.</p>
+    <p>This is where Poles and Serbs can’t find a common language. Serbs have “lj”, which is the same sound that Italians have, in the word “FAMI<span class="f">GLI</span>A” (Serbian transcription: FAMILJA). I can no longer use Serbo-Polish or Polish transcription. I have to stick to the Serbian “Lj”. I’m calling this: The Break-Up.</p>
+    <p>Let’s do the same experiment that we already did for GN. A similar thing happens for GL. If you try to pronounce that combination quickly, your tongue and throat naturally reach for the Lj sound.</p>
+    <p>Keep in mind that GL is still GL in Italian. That combination on its own doesn’t trigger the Lj sound. How do we trigger the Lj sound then? We use the stronger of the two closed vowels – “I”. That’s your answer for “Inglese” vs “fami<span class="f">gli</span>a”.</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Written</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GL</th><td>GL</td></tr>
+        <tr><th scope="row"><span class="f">GLI</span></th><td>LJ</td></tr>
+      </tbody>
+    </table>
+    <p>Because I is the most potent vowel for causing friction.</p>
+    <p>Examples:</p>
+    <table>
+      <thead class="sr"><tr><th scope="col">Word</th><th scope="col">Sound</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">INGLESE</th><td>INGLESE <span class="aside">(there is no I after GL)</span></td></tr>
+        <tr><th scope="row">FAMI<span class="f">GLI</span>A</th><td>FAMILJA <span class="aside">(there’s an I after GL)</span></td></tr>
+        <tr><th scope="row">GLADIATORE</th><td>GLADIATORE</td></tr>
+        <tr><th scope="row">GLOBALE</th><td>GLOBALE</td></tr>
+        <tr><th scope="row">FI<span class="f">GLI</span>O</th><td>FILJO</td></tr>
+        <tr><th scope="row">SCO<span class="f">GLI</span>O</th><td>SKOLJO</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+</div>
+</main>
+
+<nav aria-label="Chapters">
+  <button type="button" id="prev" aria-keyshortcuts="ArrowLeft">&larr; Previous</button>
+  <span class="jump">
+    <span id="indicator" aria-live="polite">Cover</span>
+    <select id="jump" aria-label="Jump to chapter" autocomplete="off"></select>
+  </span>
+  <button type="button" id="next" aria-keyshortcuts="ArrowRight">Next &rarr;</button>
+</nav>
+
+<script>
+  const sheet = document.getElementById("sheet");
+  const chapters = [...sheet.querySelectorAll(".chapter")];
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const jump = document.getElementById("jump");
+  const indicator = document.getElementById("indicator");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const view = document.getElementById("view");
+  const GAP = 48;      // space between the columns, out of sight
+  let current = 0;
+  let page = 0;        // page within the chapter
+  let lengths = [];    // pages in each chapter, on this screen
+  let anchor = null;   // what the reader is looking at, to find it again after a resize
+  let relaying = false;
+  let settle = null;   // completes a page turn that is still in the air
+
+  sheet.querySelectorAll(".chapter table").forEach(table => {
+    const lead = table.previousElementSibling;
+    if (!lead || lead.tagName !== "P") return;
+    const keep = document.createElement("div");
+    keep.className = "keep";
+    lead.before(keep);
+    keep.append(lead, table);
+  });
+
+  const washes = [1, 2, 3, 4, 5, 6, 7, 8].map(n => "/megan-present-26/wash-" + n + ".svg");
+  const spine = "linear-gradient(90deg, rgba(90, 70, 40, .07), transparent 2.5rem)";
+
+  // a small seeded random generator: a chapter keeps its own spills when you turn back to it
+  function seeded(seed) {
+    return () => {
+      seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // how many stains each chapter gets on a page's worth of paper
+  const counts = [3, 1, 4, 2, 5, 1, 3, 2, 4, 1, 5, 2];
+
+  // Italian painters' pigments; "strength" evens them out so the dark ones stay as pale as the light
+  const pigments = [
+    { colour: "#a8432f", strength: .87 },   // Venetian red
+    { colour: "#8a4b2a", strength: .85 },   // burnt sienna
+    { colour: "#c8922e", strength: 1.15 },  // yellow ochre
+    { colour: "#5f7f62", strength: .96 },   // terre verte
+    { colour: "#34479c", strength: .81 }    // ultramarine
+  ];
+
+  const chapterAt = () => current - names.length;   // 0 for Chapter 1
+
+  // each chapter paints with two or three of them
+  function palette() {
+    const random = seeded(chapterAt() * 31 + 5);
+    const mixed = pigments.map(pigment => [random(), pigment]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
+    return mixed.slice(0, random() < .5 ? 2 : 3);
+  }
+
+  // the stain shapes are loaded once, then tinted as needed
+  let shapesOf = [];
+  const tinted = new Map();
+  function stain(index, pigment) {
+    const key = index + pigment.colour;
+    if (!tinted.has(key)) {
+      const svg = shapesOf[index].replace(/fill="#[0-9a-f]{6}" opacity="([.\d]+)"/,
+        (match, opacity) => 'fill="' + pigment.colour + '" opacity="' + (opacity * pigment.strength).toFixed(2) + '"');
+      tinted.set(key, 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+    }
+    return tinted.get(key);
+  }
+
+  // the lines return as a theme: counting pages from Chapter 1, every third or fourth one
+  function lined() {
+    const before = lengths.slice(names.length, current).reduce((sum, n) => sum + n, 0);
+    const at = (before + page) % 7;
+    return at === 0 || at === 3;
+  }
+
+  // wandering dribbles of paint from one edge of the sheet to the other, drawn afresh per chapter
+  function dribbles(random, width, height, colours) {
+    const count = 2;
+    let shapes = "";
+    for (let n = 0; n < count; n++) {
+      // each line keeps to its own stretch of the paper, but may slant and stray
+      const zone = height / count;
+      const start = (n + .15 + random() * .7) * zone;
+      const end = (n + .15 + random() * .7) * zone;
+      const waves = [0, 1, 2].map(k => ({
+        size: width * [.09, .035, .012][k] * (.4 + random()),
+        turns: [.6, 2, 5][k] * (.6 + random()),
+        phase: random() * 7
+      }));
+      const thick = 1 + random() * 1.6;
+      const upper = [], lower = [];
+      for (let i = 0; i <= 90; i++) {
+        const t = i / 90;
+        const x = -10 + t * (width + 20);
+        const y = start + (end - start) * t +
+          waves.reduce((sum, w) => sum + w.size * Math.sin(w.turns * t * 6.283 + w.phase), 0);
+        // the paint pools and thins as it goes
+        const half = thick * (.6 + .5 * Math.sin(t * 11 + waves[0].phase) ** 2 + random() * .5);
+        upper.push(x.toFixed(1) + " " + (y - half).toFixed(1));
+        lower.unshift(x.toFixed(1) + " " + (y + half).toFixed(1));
+        if (random() < .035) {
+          const drop = colours[n % colours.length];
+          shapes += '<circle cx="' + x.toFixed(1) + '" cy="' + (y + (random() - .5) * 34).toFixed(1) +
+            '" r="' + (1 + random() * 3).toFixed(1) + '" fill="' + drop.colour + '" fill-opacity="' + (.085 * drop.strength).toFixed(3) + '"/>';
+        }
+      }
+      const paintColour = colours[n % colours.length];
+      shapes += '<path d="M' + upper.concat(lower).join("L") + 'Z" fill="' +
+        paintColour.colour + '" fill-opacity="' + (.08 * paintColour.strength).toFixed(3) + '"/>';
+    }
+    return 'url("data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '">' + shapes + "</svg>") + '")';
+  }
+
+  // the dedication page: a line that set out to be straight, and the bucket that went over
+  function spill(width, height) {
+    const blue = "#34479c", ink = "#3a3430";
+    // the bucket and its puddle are drawn in a 600 x 330 box along the foot of the page
+    const k = Math.min(width / 590, height * .37 / 340);
+    const left = (width - 600 * k) / 2, top = height - 345 * k - height * .01;
+    const at = (x, y) => (x * width).toFixed(1) + " " + (y * height).toFixed(1);
+    const line = "M" + at(.56, -.01) + "L" + at(.561, .09) + "L" + at(.559, .2) +
+      "C" + [at(.558, .24), at(.64, .25), at(.59, .285)].join(" ") +
+      "C" + [at(.52, .325), at(.55, .34), at(.66, .355)].join(" ") +
+      "C" + [at(.84, .38), at(.56, .405), at(.76, .43)].join(" ") +
+      "C" + [at(.97, .46), at(.93, .59), at(.77, .575)].join(" ") +
+      "C" + [at(.64, .56), at(.72, .49), at(.83, .53)].join(" ") +
+      "C" + [at(.96, .59), at(.72, .66), at(.5, .625)].join(" ") +
+      "C" + [at(.27, .59), at(.24, .68), at(.4, .69)].join(" ") +
+      "C" + [at(.55, .70), at(.5, .66), at(.38, .675)].join(" ") +
+      "C" + at(.22, .70) + " " + (left + 200 * k).toFixed(1) + " " + (top + 130 * k).toFixed(1) +
+      " " + (left + 245 * k).toFixed(1) + " " + (top + 225 * k).toFixed(1);
+    const brush = Math.max(2.5, 8 * k);
+
+    // ragged wet edges, with pigment gathered at the rim
+    const wet = (id, scale, rim) => '<filter id="' + id + '" filterUnits="userSpaceOnUse" x="-300" y="-300" width="' +
+      (width + 900) + '" height="' + (height + 600) + '" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="8" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="' + scale + '" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+      '<feMorphology in="d" operator="erode" radius="' + rim + '" result="e"/>' +
+      '<feGaussianBlur in="e" stdDeviation="' + rim * 2 + '" result="b"/>' +
+      '<feComposite in="d" in2="b" operator="out" result="edge"/>' +
+      '<feComponentTransfer in="d" result="body"><feFuncA type="linear" slope=".7"/></feComponentTransfer>' +
+      '<feMerge><feMergeNode in="body"/><feMergeNode in="edge"/></feMerge></filter>';
+
+    // splashes flung away from the mouth of the bucket
+    const random = seeded(2612);
+    let drops = "", flung = "";
+    for (let i = 0; i < 46; i++) {
+      const angle = Math.PI * (.55 + random() * .95), far = 130 + random() * 230;
+      const x = 390 + Math.cos(angle) * far, y = 235 + Math.sin(angle) * far * .5;
+      const r = 1.5 + Math.pow(random(), 3) * 10;
+      drops += '<circle cx="' + x.toFixed(0) + '" cy="' + Math.min(y, 322).toFixed(0) + '" r="' + r.toFixed(1) + '"/>';
+      // some still trail the streak they flew on
+      if (i % 6 === 0 && y < 300) {
+        flung += "M" + (390 + (x - 390) * .45).toFixed(0) + " " + (240 + (y - 240) * .45).toFixed(0) +
+          "Q" + ((390 + x) / 2).toFixed(0) + " " + ((235 + y) / 2 - 22).toFixed(0) + " " + x.toFixed(0) + " " + y.toFixed(0);
+      }
+    }
+    // the puddle, its tongues running outwards, and a darker heart where it is deepest
+    const puddle =
+      '<path d="M425 232 C398 218 372 236 340 222 C318 196 296 224 268 214 C236 176 196 196 214 222 C176 232 138 196 108 214 ' +
+      'C82 234 142 238 126 252 C92 262 30 246 22 268 C24 290 96 272 118 280 C128 298 62 318 90 328 C124 334 150 292 186 304 ' +
+      'C204 316 196 338 224 334 C252 330 232 300 270 302 C296 306 322 342 344 326 C356 308 318 294 352 288 ' +
+      'C392 284 446 314 462 292 C468 272 428 278 436 260 C452 246 446 238 425 232 Z"/>';
+    const heart = '<path d="M408 244 C378 232 356 256 316 240 C292 226 250 236 254 254 C222 262 180 252 186 272 ' +
+      'C206 292 244 272 270 284 C300 300 330 270 362 274 C390 278 420 272 414 260 Z"/>';
+    // what became of the straight line once it was in the puddle
+    const scribble = "M245 225 C300 250 190 300 150 268 C118 236 232 222 262 262 C288 300 196 318 176 288 " +
+      "C160 258 300 232 330 268 C352 296 270 308 254 280";
+
+    const bucket =
+      '<g transform="translate(392 235) rotate(-11) scale(.5)" filter="url(#pen)">' +
+        // tin body, narrowing to the base, with paint run down its side
+        '<path d="M0 -78 L150 -64 C182 -62 184 60 152 62 L0 78 Z" fill="#e4dccb"/>' +
+        '<path d="M48 -74 C40 -20 62 10 56 34 C54 50 72 50 72 32 C72 6 92 -18 96 -44 C100 -20 112 -26 110 -46 L106 -68 Z" fill="' + blue + '" fill-opacity=".36"/>' +
+        '<path d="M0 34 C60 46 110 36 170 30 C170 48 164 60 152 62 L0 78 Z" fill="' + ink + '" fill-opacity=".1"/>' +
+        // the open mouth
+        '<ellipse rx="34" ry="78" fill="#cfc6b4"/>' +
+        '<path d="M-31 30 C-12 6 16 16 31 30 C26 62 12 78 0 78 C-14 78 -27 58 -31 30 Z" fill="' + blue + '" fill-opacity=".55"/>' +
+        '<g fill="none" stroke="' + ink + '" stroke-opacity=".62" stroke-linecap="round">' +
+          '<ellipse rx="34" ry="78" stroke-width="3.4"/>' +
+          '<ellipse rx="28" ry="70" stroke-width="1.2"/>' +
+          '<path d="M2 -78 L150 -64 C182 -62 184 60 152 62 L2 78" stroke-width="3"/>' +
+          '<path d="M22 -76 C50 -40 50 40 22 76 M31 -75 C59 -40 59 40 31 75 M130 -66 C152 -34 152 32 130 64" stroke-width="1.5"/>' +
+          // wire handle fallen forward, with its wooden grip
+          '<path d="M14 -2 C2 66 30 126 82 124 C124 120 134 92 132 66" stroke-width="2.6"/>' +
+          '<path d="M62 120 C76 127 94 126 108 115" stroke-width="10" stroke="#8a6a45" stroke-opacity=".75"/>' +
+        '</g>' +
+        '<circle cx="14" cy="-2" r="4.5" fill="' + ink + '" fill-opacity=".6"/>' +
+      '</g>';
+
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '">' +
+      '<defs>' + wet("pool", 26, 3) + wet("stroke", 3, 1) + wet("pen", 2.5, .6) + '</defs><g opacity=".32">' +
+      '<g filter="url(#stroke)" fill="none" stroke="' + blue + '" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="' + line + '" stroke-opacity=".3" stroke-width="' + brush.toFixed(1) + '"/>' +
+        // a few stray bristles beside the main stroke
+        '<path d="' + line + '" stroke-opacity=".16" stroke-width="1.2" transform="translate(' + (brush * .7).toFixed(1) + ' 2)"/>' +
+      '</g>' +
+      '<g transform="translate(' + left.toFixed(1) + " " + top.toFixed(1) + ") scale(" + k.toFixed(3) + ')">' +
+        '<g filter="url(#pool)" fill="' + blue + '" fill-opacity=".24">' + puddle + drops + '</g>' +
+        '<g filter="url(#pool)" fill="' + blue + '" fill-opacity=".16">' + heart + '</g>' +
+        '<g filter="url(#stroke)" fill="none" stroke="' + blue + '" stroke-linecap="round">' +
+          '<path d="' + scribble + '" stroke-opacity=".24" stroke-width="8"/>' +
+          '<path d="' + flung + '" stroke-opacity=".3" stroke-width="3.5"/>' +
+        '</g>' +
+        bucket +
+        // the paint still pouring over the lip
+        '<path filter="url(#stroke)" d="M380 248 C384 264 396 272 408 268 C415 264 415 256 417 252 C422 268 416 284 396 290 ' +
+          'C374 298 344 290 322 274 C346 278 374 268 380 248 Z" fill="' + blue + '" fill-opacity=".42"/>' +
+      '</g></g></svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+
+  // stains of mixed shapes and sizes, scattered at random but not heaped together
+  function paint() {
+    // the dedication has its own picture
+    if (current === 1) {
+      sheet.style.backgroundImage = spill(sheet.offsetWidth, sheet.offsetHeight) + ", " + spine;
+      sheet.style.backgroundSize = sheet.offsetWidth + "px " + sheet.offsetHeight + "px, auto";
+      sheet.style.backgroundPosition = "0 0, 0 0";
+      return;
+    }
+    // the cover stays clean
+    if (chapterAt() < 0) {
+      sheet.style.backgroundImage = sheet.style.backgroundSize = sheet.style.backgroundPosition = "";
+      return;
+    }
+    const random = seeded(chapterAt() * 977 + 11 + page * 7919);
+    const width = sheet.offsetWidth;
+    const height = sheet.offsetHeight;
+    const colours = palette();
+    const deck = washes.map((src, index) => [random(), index]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
+    const images = [], sizes = [], places = [], placed = [];
+
+    const count = counts[(chapterAt() + page * 5) % counts.length];
+    for (let n = 0; n < count; n++) {
+      const size = width * (.2 + Math.pow(random(), 1.5) * (count === 1 ? 1 : .8));
+      // of a few random spots, take the one farthest from the other stains
+      let best = null;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const spot = { x: random() * width, y: random() * height };
+        spot.room = Math.min(Infinity, ...placed.map(q => Math.hypot(q.x - spot.x, q.y - spot.y)));
+        if (!best || spot.room > best.room) best = spot;
+      }
+      // empty until the shapes have loaded
+      const shape = deck[placed.length % deck.length];
+      images.push(shapesOf.length ? stain(shape, colours[placed.length % colours.length]) : "none");
+      sizes.push(size + "px " + size + "px");
+      places.push((best.x - size / 2) + "px " + (best.y - size / 2) + "px");
+      placed.push(best);
+    }
+    if (lined()) {
+      images.push(dribbles(random, width, height, colours));
+      sizes.push(width + "px " + height + "px");
+      places.push("0 0");
+    }
+    sheet.style.backgroundImage = images.concat(spine).join(", ");
+    sheet.style.backgroundSize = sizes.concat("auto").join(", ");
+    sheet.style.backgroundPosition = places.concat("0 0").join(", ");
+  }
+
+  const names = ["Cover", "For Megan"];   // the pages ahead of Chapter 1
+  chapters.forEach((chapter, i) => {
+    const sub = chapter.querySelector(".sub");
+    const number = i - names.length + 1;
+    jump.add(new Option(i < names.length ? names[i] : number + ". " + (sub ? sub.textContent : "Chapter " + number), i));
+  });
+
+  const isFront = i => i < names.length;
+  const lastPage = i => (lengths[i] || 1) - 1;
+
+  // give the chapter the exact size of the page, so that the rest flows into further columns
+  function lay(chapter) {
+    if (chapter.classList.contains("front")) return;
+    const width = view.clientWidth;
+    Object.assign(chapter.style, {
+      width: width + "px", height: view.clientHeight + "px",
+      columnWidth: width + "px", columnGap: GAP + "px", left: "0px"
+    });
+  }
+
+  // which column a piece of the chapter landed in
+  const columnOf = (chapter, box) =>
+    Math.floor((box.left - chapter.getBoundingClientRect().left + 2) / (view.clientWidth + GAP));
+
+  // the first character on this page: exact even when a page starts in the middle of a paragraph
+  function findAnchor() {
+    const chapter = chapters[current];
+    const walker = document.createTreeWalker(chapter, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.parentElement.closest(".sr")) continue;
+      range.selectNodeContents(node);
+      if (![...range.getClientRects()].some(box => box.width && columnOf(chapter, box) === page)) continue;
+      for (let i = 0; i < node.length; i++) {
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const box = range.getClientRects()[0];
+        if (box && box.width && columnOf(chapter, box) === page) return range.cloneRange();
+      }
+    }
+    return null;
+  }
+
+  function measure() {
+    sheet.classList.remove("cover", "dedicated");
+    chapters[current].classList.remove("active");
+    lengths = chapters.map((chapter, i) => {
+      if (isFront(i)) return 1;
+      chapter.classList.add("active");
+      lay(chapter);
+      let last = 0;
+      chapter.querySelectorAll("h2, p, tr, td, span, aside").forEach(el => {
+        if (el.closest(".sr")) return;
+        for (const box of el.getClientRects()) if (box.width) last = Math.max(last, columnOf(chapter, box));
+      });
+      chapter.classList.remove("active");
+      return last + 1;
+    });
+    chapters[current].classList.add("active");
+  }
+
+  function show(i, p = 0) {
+    chapters[current].classList.remove("active");
+    current = i;
+    chapters[current].classList.add("active");
+    sheet.classList.toggle("cover", i === 0);
+    sheet.classList.toggle("dedicated", i === 1);
+    page = Math.max(0, Math.min(p, lastPage(i)));
+    lay(chapters[i]);
+    if (!isFront(i)) chapters[i].style.left = -page * (view.clientWidth + GAP) + "px";
+    indicator.textContent = isFront(i) ? names[i]
+      : "Chapter " + (i - names.length + 1) + " of " + (chapters.length - names.length) +
+        (lengths[i] > 1 ? " \u00b7 " + (page + 1) + "/" + lengths[i] : "");
+    jump.value = i;
+    prev.disabled = i === 0;
+    next.disabled = i === chapters.length - 1 && page === lastPage(i);
+    if (!relaying) anchor = page ? findAnchor() : null;
+    paint();
+  }
+
+  // after a resize or a turned tablet, lay the pages out again without losing the place
+  function relayout() {
+    if (settle) settle();
+    relaying = true;
+    measure();
+    show(current);
+    if (anchor) show(current, columnOf(chapters[current], anchor.getClientRects()[0]));
+    relaying = false;
+  }
+
+  // a copy of the sheet as it looks now, laid exactly on top of it
+  function copySheet() {
+    const box = sheet.getBoundingClientRect();
+    const leaf = sheet.cloneNode(true);
+    leaf.removeAttribute("id");
+    leaf.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+    leaf.classList.add("leaf");
+    leaf.setAttribute("aria-hidden", "true");
+    Object.assign(leaf.style, {
+      top: box.top + "px",
+      left: box.left + "px",
+      width: box.width + "px",
+      height: box.height + "px",
+      // turn around the spine, level with the middle of the window
+      transformOrigin: "0 " + (window.innerHeight / 2 - box.top) + "px"
+    });
+    return leaf;
+  }
+
+  function go(i, p = 0) {
+    if (settle) settle();
+    if (i < 0 || i >= chapters.length || (i === current && p === page)) return;
+
+    const forward = i > current || (i === current && p > page);
+    if (still.matches || !sheet.animate) {
+      show(i, p);
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const flat = { transform: "perspective(2200px) rotateY(0deg)", filter: "brightness(1)", opacity: 1 };
+    // the page stays opaque, like paper, and only fades once it is nearly edge-on
+    const high = { transform: "perspective(2200px) rotateY(-72deg)", filter: "brightness(.92)", opacity: 1 };
+    const lifted = { transform: "perspective(2200px) rotateY(-90deg)", filter: "brightness(.9)", opacity: 0 };
+    let leaf;
+
+    if (forward) {
+      // the old page lifts away and uncovers the next one
+      leaf = copySheet();
+      show(i, p);
+      window.scrollTo(0, 0);
+    } else {
+      // the earlier page comes back down over the current one
+      const from = current, fromPage = page;
+      window.scrollTo(0, 0);
+      show(i, p);
+      leaf = copySheet();
+      show(from, fromPage);
+    }
+    document.body.appendChild(leaf);
+
+    const turn = leaf.animate(forward ? [flat, { ...high, offset: .8 }, lifted] : [lifted, { ...high, offset: .2 }, flat],
+      { duration: 520, easing: "cubic-bezier(.4, .1, .3, 1)", fill: "both" });
+
+    settle = () => {
+      settle = null;
+      turn.cancel();
+      leaf.remove();
+      if (!forward) show(i, p);
+    };
+    turn.onfinish = () => { if (settle) settle(); };
+  }
+
+  // where the reader is heading, even if a leaf has not landed yet
+  function step(by) {
+    if (settle) settle();
+    if (page + by >= 0 && page + by <= lastPage(current)) go(current, page + by);
+    else go(current + by, by < 0 ? lastPage(current - 1) : 0);
+  }
+
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  jump.addEventListener("change", () => go(Number(jump.value)));
+
+  // tapping the page turns it: the left quarter goes back, the rest goes on
+  let down = null;
+  document.addEventListener("pointerdown", e => {
+    down = { x: e.clientX, y: e.clientY, selected: String(window.getSelection()) !== "" };
+  });
+  document.addEventListener("click", e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest("nav, a, button, select")) return;
+    // leave text selection and drags alone
+    if (!down || down.selected || String(window.getSelection()) !== "") return;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return;
+    const box = sheet.getBoundingClientRect();
+    step(current > 0 && e.clientX < box.left + box.width * .25 ? -1 : 1);   // anywhere opens the cover
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.target === jump) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  });
+
+  let pending = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(relayout);
+  });
+
+  measure();
+  show(0);
+  Promise.all(washes.map(src => fetch(src).then(reply => reply.ok ? reply.text() : Promise.reject(reply.status))))
+    .then(loaded => { shapesOf = loaded; paint(); });
+</script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs><filter id="a" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="500" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="4" seed="35" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feMorphology in="d" operator="erode" radius="3" result="e"/>
+<feGaussianBlur in="e" stdDeviation="6" result="eb"/>
+<feComposite in="d" in2="eb" operator="out" result="edge"/>
+<feComponentTransfer in="d" result="body"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+<feMerge result="m"><feMergeNode in="body"/><feMergeNode in="edge"/></feMerge>
+<feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="42" result="g"/>
+<feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2 -.35" result="ga"/>
+<feComposite in="m" in2="ga" operator="in"/>
+</filter></defs><g fill="#a85f4a" opacity=".4"><g filter="url(#a)"><circle cx="160" cy="170" r="78.0" fill-opacity="0.15"/><circle cx="252" cy="240" r="46.0" fill-opacity="0.17"/><path d="M190 205 L235 215 L225 250 L195 230 Z" fill-opacity="0.15"/><circle cx="312" cy="286" r="8.0" fill-opacity="0.22"/></g></g></svg>

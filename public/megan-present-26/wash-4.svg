@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs><filter id="a" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="500" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="4" seed="20" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feMorphology in="d" operator="erode" radius="1" result="e"/>
+<feGaussianBlur in="e" stdDeviation="2" result="eb"/>
+<feComposite in="d" in2="eb" operator="out" result="edge"/>
+<feComponentTransfer in="d" result="body"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+<feMerge result="m"><feMergeNode in="body"/><feMergeNode in="edge"/></feMerge>
+<feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="27" result="g"/>
+<feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2 -.35" result="ga"/>
+<feComposite in="m" in2="ga" operator="in"/>
+</filter></defs><g fill="#a85f4a" opacity=".4"><g filter="url(#a)"><circle cx="85" cy="142" r="14.0" fill-opacity="0.22"/><circle cx="153" cy="279" r="5.0" fill-opacity="0.22"/><circle cx="62" cy="189" r="14.0" fill-opacity="0.22"/><circle cx="217" cy="270" r="14.0" fill-opacity="0.22"/><circle cx="144" cy="223" r="6.0" fill-opacity="0.22"/><circle cx="199" cy="265" r="2.5" fill-opacity="0.22"/><circle cx="302" cy="334" r="5.0" fill-opacity="0.22"/><circle cx="259" cy="125" r="8.0" fill-opacity="0.22"/><circle cx="260" cy="254" r="8.0" fill-opacity="0.22"/><circle cx="297" cy="186" r="5.0" fill-opacity="0.22"/><circle cx="316" cy="207" r="5.0" fill-opacity="0.22"/><circle cx="157" cy="209" r="5.0" fill-opacity="0.22"/><circle cx="68" cy="213" r="3.0" fill-opacity="0.22"/><circle cx="272" cy="203" r="14.0" fill-opacity="0.22"/><circle cx="199" cy="126" r="5.0" fill-opacity="0.22"/><circle cx="215" cy="290" r="14.0" fill-opacity="0.22"/><circle cx="179" cy="204" r="8.0" fill-opacity="0.22"/><circle cx="175" cy="160" r="5.0" fill-opacity="0.22"/><circle cx="337" cy="171" r="3.0" fill-opacity="0.22"/><circle cx="95" cy="198" r="2.5" fill-opacity="0.22"/><circle cx="195" cy="218" r="4.0" fill-opacity="0.22"/><circle cx="135" cy="99" r="6.0" fill-opacity="0.22"/><circle cx="161" cy="201" r="3.0" fill-opacity="0.22"/><circle cx="257" cy="223" r="6.0" fill-opacity="0.22"/></g></g></svg>

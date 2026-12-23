@@ -16,7 +16,7 @@ A small static website, hosted on Cloudflare Workers (static assets) from this G
 public/
   index.html   /        Landing page: a single playful line, "Curious, are we? :P"
   linea.html   /linea   Interactive line animation about "Megan's Present": a character who keeps switching it back to "NO" (SVG, GSAP from cdnjs)
-  megan-present-26/index.html   /megan-present-26   Placeholder for the present
+  megan-present-26/index.html   /megan-present-26   The present: "Italian", a page-turning book (cover, dedication, 12 chapters) about pronunciation
   oluja.html   /oluja   Croatian song lyrics beside an English translation, with language notes
   present.html /present  Countdown to 2026-12-24 22:00 CET, then "open your present"; links to linea.html before that
 AGENTS.md               This file
